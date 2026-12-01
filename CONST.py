@@ -9,3 +9,6 @@ PC_SHOOT_SPEED = 500
 PC_TURNSPEED = 300
 PC_SPEED = 200
 SHOT_RAD = 5
+
+from aliens import SmAlien, MdAlien, BgAlien
+ALIENS = [SmAlien, MdAlien, BgAlien]
