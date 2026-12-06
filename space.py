@@ -1,13 +1,11 @@
 import pygame
 import random
-from CONST import SCREEN_WIDTH, SCREEN_HEIGHT, ALIENS
+from collections.abc import Callable
+from CONST import SCREEN_WIDTH, SCREEN_HEIGHT, ALIENS, SPAWNRATE
 from aliens import SmAlien
 
-
 Edge = tuple[pygame.Vector2, Callable[[float], pygame.Vector2]]
-
-
-class AsteroidField(pygame.sprite.Sprite):
+class Space(pygame.sprite.Sprite):
     edges: list[Edge] = [
         (
             pygame.Vector2(1, 0),
@@ -33,9 +31,23 @@ class AsteroidField(pygame.sprite.Sprite):
     def __init__(self):
         self.x = SCREEN_WIDTH
         self.y = SCREEN_HEIGHT
-        self.spawn_timer = 0.0
+        self.timer = 0.0
 
-    def spawn(self,SmAlien_img, x, y, vel):
-        alien_size = random.choice(ALIENS)
-        newAlien = alien_size(SmAlien_img, x, y, vel)
+    def chooseClass(self):
+        #chosenClass = random.choice(ALIENS)
+        chosenClass = SmAlien
+        return chosenClass
 
+    def spawn(self):
+        spawnX = random.uniform(1, 1279)
+        spawnY = random.uniform(1, 719)
+        spawnSPEED = random.uniform(60, 360)
+        spawnCLASS = self.chooseClass()
+        newAlien = spawnCLASS(spawnX, spawnY, spawnSPEED)
+        # append to spawned aliens list
+
+    def update(self, dt):
+        self.timer += dt
+        if self.timer > SPAWNRATE:
+            self.timer = 0.0
+            self.spawn()

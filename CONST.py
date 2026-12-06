@@ -1,3 +1,6 @@
+import pygame
+pygame.init()
+#constants
 SCREEN_WIDTH = 1280
 SCREEN_HEIGHT = 720
 SCREEN_DIM = (SCREEN_WIDTH, SCREEN_HEIGHT)
@@ -9,6 +12,19 @@ PC_SHOOT_SPEED = 500
 PC_TURNSPEED = 300
 PC_SPEED = 200
 SHOT_RAD = 5
+SPAWNRATE = 6
+#images
+screenIMG = pygame.image.load("art/screen-art.png")
+pcIMG = pygame.image.load("art/pc-art.png")
+SmAlienIMG = pygame.image.load("art/SmAlien-art.png")
+#audio
+pygame.mixer.music.load("audio/bg_music.wav")
+thrustSOUND = pygame.mixer.Sound("audio/thrust.wav")
+#death_sound = pygame.mixer.Sound("audio/[alien_death.wav]")
+#functions
+def convertImg(loadedImg):
+    convertedImg = loadedImg.convert_alpha()
+    return convertedImg
 
 from aliens import SmAlien, MdAlien, BgAlien
 ALIENS = [SmAlien, MdAlien, BgAlien]
