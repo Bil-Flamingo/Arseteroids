@@ -1,7 +1,7 @@
 import pygame
 import random
 from collections.abc import Callable
-from CONST import SCREEN_WIDTH, SCREEN_HEIGHT, ALIENS, SPAWNRATE
+from CONST import SCREEN_WIDTH, SCREEN_HEIGHT, ALIENS, SPAWNRATE, ONSCREEN
 from aliens import SmAlien
 
 Edge = tuple[pygame.Vector2, Callable[[float], pygame.Vector2]]
@@ -41,10 +41,10 @@ class Space(pygame.sprite.Sprite):
     def spawn(self):
         spawnX = random.uniform(1, 1279)
         spawnY = random.uniform(1, 719)
-        spawnSPEED = random.uniform(60, 360)
         spawnCLASS = self.chooseClass()
-        newAlien = spawnCLASS(spawnX, spawnY, spawnSPEED)
-        # append to spawned aliens list
+        newAlien = spawnCLASS(spawnX, spawnY)
+        if len(ONSCREEN) < 9:
+            ONSCREEN.append(newAlien)
 
     def update(self, dt):
         self.timer += dt

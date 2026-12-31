@@ -12,11 +12,14 @@ PC_SHOOT_SPEED = 500
 PC_TURNSPEED = 300
 PC_SPEED = 200
 SHOT_RAD = 5
-SPAWNRATE = 6
+SPAWNRATE = 6.0
+ONSCREEN = []
+SHOTS = []
 #images
 screenIMG = pygame.image.load("art/screen-art.png")
 pcIMG = pygame.image.load("art/pc-art.png")
 SmAlienIMG = pygame.image.load("art/SmAlien-art.png")
+shotIMG = pygame.image.load("art/shot-art.png")
 #audio
 pygame.mixer.music.load("audio/bg_music.wav")
 thrustSOUND = pygame.mixer.Sound("audio/thrust.wav")
